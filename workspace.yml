@@ -1,0 +1,12 @@
+opencollection: 1.0.0
+info:
+  name: "CVT"
+  type: workspace
+
+collections:
+  - name: "CVT Payment Gateway"
+    path: "collections/CVT Payment Gateway"
+
+specs:
+
+docs: ''

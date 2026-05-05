@@ -1,0 +1,51 @@
+info:
+  name: Create
+  type: graphql
+  seq: 1
+
+graphql:
+  method: POST
+  url: "{{base_url}}/graphql"
+  body:
+    query: |
+      mutation CreatePaymentMethod {
+          createPaymentMethod(
+              input: {
+                  code: "SISFP"
+                  title: "PayPal"
+                  providerType: PAYPAL
+                  internalDescription: "Gateway Internacional"
+                  status: ACTIVE
+                
+                  minAmountCve: 50
+                  maxAmountCve: 10000
+                  configJson: "{\\\"posId\\\":\\\"90000045\\\",\\\"posAuthCode\\\":\\\"kfyhhKJH875ndu44\\\",\\\"serviceUrl\\\":\\\"https://mc.vinti4net.cv\\\"}"
+                  audit: { createdBy: "andsemedo023@gmail.com", isActive: true }
+              }
+          ) {
+              id
+              providerCode
+              type
+              internalDescription
+              environment
+              status
+              minAmountCve
+              maxAmountCve
+              configJson
+              metadata
+              audit {
+                  createdBy
+                  updatedBy
+                  createdAt
+                  updatedAt
+                  isActive
+              }
+          }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

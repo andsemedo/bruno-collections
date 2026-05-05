@@ -1,0 +1,30 @@
+info:
+  name: List
+  type: graphql
+  seq: 2
+
+graphql:
+  method: POST
+  url: "{{base_url}}/graphql"
+  body:
+    query: |+
+      query OperationTypes {
+          operationTypes {
+              id
+              code
+              title
+              description
+              backendSystem
+              status
+              isConfigurable
+              metadata
+          }
+      }
+
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,7 @@
+info:
+  name: Operation Type
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

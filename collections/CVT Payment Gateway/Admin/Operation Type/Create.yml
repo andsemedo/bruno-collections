@@ -1,0 +1,40 @@
+info:
+  name: Create
+  type: graphql
+  seq: 1
+
+graphql:
+  method: POST
+  url: "{{base_url}}/graphql"
+  body:
+    query: |
+      mutation CreateOperationType {
+          createOperationType(
+              input: {
+                  code: "VENDA_PRODUTO"
+                  title: "Venda de Produto"
+                  description: "Venda direta de equipamento"
+                  isConfigurable: false
+                  backendSystem: "SAP SD"
+                  status: ACTIVE
+                  metadata: null
+                  audit: { createdBy: "andsemedo023@gmail.com", isActive: true }
+              }
+          ) {
+              id
+              code
+              title
+              description
+              backendSystem
+              status
+              isConfigurable
+              metadata
+          }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
